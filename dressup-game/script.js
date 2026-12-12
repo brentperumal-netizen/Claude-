@@ -89,7 +89,7 @@ function jointLinesSVG(lx, rx) {
 
 // The head (with its hair, face and anything worn on it) is drawn a little smaller,
 // shrinking toward the chin so it still sits on the neck.
-const HEAD_SCALE = 0.84;
+const HEAD_SCALE = 0.78;
 const HEAD_T = `translate(150,140) scale(${HEAD_SCALE}) translate(-150,-140)`;
 const headAccCache = {};
 function isHeadAccessory(acc) {
@@ -6322,7 +6322,7 @@ function drawMap() {
       <g id="map-me" transform="translate(${mapPos.x},${mapPos.y})">
         <ellipse cx="0" cy="30" rx="22" ry="6" fill="#000000" opacity="0.18"/>
         <circle cx="0" cy="0" r="30" fill="#ffffff" stroke="#8c5ce0" stroke-width="4"/>
-        <svg x="-28" y="-30" width="56" height="58" viewBox="88 26 124 124">${buildDollSVG(currentLookCopy(), 'map')}</svg>
+        <svg x="-28" y="-30" width="56" height="58" viewBox="96 38 108 108">${buildDollSVG(currentLookCopy(), 'map')}</svg>
         <text x="0" y="-36" font-size="14" font-weight="800" text-anchor="middle" fill="#8c5ce0" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif">You</text>
       </g>
     </svg>`;
@@ -7176,7 +7176,7 @@ function drawWorld() {
       ${lands}${routes}${places}
       <g id="world-me" transform="translate(${worldPos.x},${worldPos.y})">
         <circle cx="0" cy="-30" r="17" fill="#ffffff" stroke="#8c5ce0" stroke-width="3"/>
-        <svg x="-16" y="-47" width="32" height="34" viewBox="88 26 124 124">${buildDollSVG(currentLookCopy(), 'world')}</svg>
+        <svg x="-16" y="-47" width="32" height="34" viewBox="96 38 108 108">${buildDollSVG(currentLookCopy(), 'world')}</svg>
         <text x="16" y="-16" font-size="20" text-anchor="middle">✈️</text>
       </g>
     </svg>`;
@@ -7508,7 +7508,7 @@ const hairSalonOverlay = document.getElementById('hair-salon-overlay');
 const hairMirror = document.getElementById('hair-mirror');
 
 function renderHairMirror() {
-  hairMirror.innerHTML = `<svg viewBox="40 0 220 200" xmlns="http://www.w3.org/2000/svg">${buildDollSVG(state, 'hairsalon')}</svg>`;
+  hairMirror.innerHTML = `<svg viewBox="58 18 184 176" xmlns="http://www.w3.org/2000/svg">${buildDollSVG(state, 'hairsalon')}</svg>`;
 }
 
 function hairSet(fn) {
@@ -7565,7 +7565,7 @@ const salonOverlay = document.getElementById('salon-overlay');
 const salonMirror = document.getElementById('salon-mirror');
 
 function renderSalonMirror() {
-  salonMirror.innerHTML = `<svg viewBox="78 14 144 138" xmlns="http://www.w3.org/2000/svg">${buildDollSVG(state, 'salon')}</svg>`;
+  salonMirror.innerHTML = `<svg viewBox="90 38 120 116" xmlns="http://www.w3.org/2000/svg">${buildDollSVG(state, 'salon')}</svg>`;
 }
 
 function salonSet(fn) {
