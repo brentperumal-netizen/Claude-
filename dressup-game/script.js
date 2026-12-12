@@ -3870,9 +3870,11 @@ function buildFaceSVG(face, hairColor) {
     ${face.blush ? [130, 170].map((x) => [[11, 7.5, 0.14], [8.5, 5.8, 0.17], [6, 4, 0.2]].map(([rx, ry, o]) => `<ellipse cx="${x}" cy="104" rx="${rx}" ry="${ry}" fill="${face.blushColor || '#ff8fa3'}" opacity="${o}"/>`).join('')).join('') : ''}
     ${makeupUnderSVG(face)}
     ${face.freckles ? frecklesSVG() : ''}
-    <ellipse cx="150" cy="100.4" rx="3.6" ry="2.2" fill="#c97a5a" opacity="0.16"/>
-    <path d="M147.4,101 Q150,102.6 152.6,101" fill="none" stroke="#a0603e" stroke-width="0.9" opacity="0.35" stroke-linecap="round"/>
-    <ellipse cx="150.8" cy="99.2" rx="1.3" ry="0.9" fill="#ffffff" opacity="0.45"/>
+    <path d="M147.8,88 Q147,96 146.6,102" fill="none" stroke="#a0603e" stroke-width="1.3" opacity="0.14" stroke-linecap="round"/>
+    <path d="M151.2,90 Q151.6,96 151.4,101" fill="none" stroke="#ffffff" stroke-width="1.3" opacity="0.28" stroke-linecap="round"/>
+    <ellipse cx="150" cy="104.2" rx="3.8" ry="2.4" fill="#c97a5a" opacity="0.16"/>
+    <path d="M147.2,104.8 Q150,106.6 152.8,104.8" fill="none" stroke="#a0603e" stroke-width="0.9" opacity="0.35" stroke-linecap="round"/>
+    <ellipse cx="150.8" cy="102.8" rx="1.3" ry="0.9" fill="#ffffff" opacity="0.45"/>
     ${eyeShapeSVG(face.eyeShape, 132, -1, face.eyeColor)}
     ${eyeShapeSVG(face.eyeShape, 168, 1, face.eyeColor)}
     ${linerSVG(face, 132, -1)}
