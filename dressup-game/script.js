@@ -287,6 +287,47 @@ function curlyBackSVG(bottom) {
   return `<path d="${d}"/><path d="${d}" fill="#000000" opacity="0.16" stroke="none"/>`;
 }
 
+// Pretty long waves: each side ripples in soft S-curves (outer and inner edges move
+// together like real waves), ends curl in, and a shine follows the wave.
+function waveSide(side, top, bottom, xOut, xIn, amp, period) {
+  const m = (x) => (side === 'left' ? x : 300 - x);
+  const d = side === 'left' ? 1 : -1;
+  const pts = (x0, phase) => {
+    const out = [];
+    for (let y = top; y <= bottom; y += period / 4) {
+      const k = (y - top) / period;
+      out.push([m(x0 + amp * Math.sin((k + phase) * Math.PI * 2) * (0.4 + 0.6 * Math.min(1, (y - top) / 60))), y]);
+    }
+    return out;
+  };
+  const outer = pts(xOut, 0), inner = pts(xIn, 0.08).reverse();
+  const end = outer[outer.length - 1], endIn = inner[0];
+  return `M${m(xIn - 2)},${top - 10}${smoothThrough([[m(xIn - 2), top - 10], ...outer.slice(0)].slice(0))}
+    Q${((end[0] + endIn[0]) / 2 - d * 4).toFixed(1)},${bottom + 12} ${endIn[0].toFixed(1)},${(endIn[1] - 2).toFixed(1)}${smoothThrough(inner)} Z`;
+}
+function wavyFrontSVG(bottom) {
+  const shine = (side) => {
+    const m = (x) => (side === 'left' ? x : 300 - x);
+    let d = `M${m(102)},${110}`;
+    for (let y = 110; y < bottom - 20; y += 20) d += ` Q${m(102 + (((y - 110) / 20) % 2 ? -6 : 6))},${y + 10} ${m(102)},${y + 20}`;
+    return `<path d="${d}" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" opacity="0.25"/>`;
+  };
+  return `<g class="hair-sway hair-sway-left"><path d="${waveSide('left', 92, bottom, 94, 117, 5.5, 44)}"/>${shine('left')}</g>
+    <g class="hair-sway hair-sway-right"><path d="${waveSide('right', 92, bottom, 94, 117, 5.5, 44)}"/>${shine('right')}</g>
+    <path d="M97,104 Q94,38 150,36 Q206,38 203,104 Q196,72 172,62 Q152,54 134,58 Q114,64 104,82 Q100,92 97,104 Z"/>
+    <path d="M134,38 Q133,48 134,58" stroke="#000000" stroke-width="1" opacity="0.25" fill="none"/>
+    <path d="M134,58 Q116,64 110,84 Q106,98 112,110 Q100,100 99,86 Q104,68 134,58 Z"/>
+    <path d="M140,46 Q160,44 182,56 M116,62 Q124,54 132,52" fill="none" stroke="#ffffff" stroke-width="2.8" stroke-linecap="round" opacity="0.3"/>`;
+}
+function wavyBackSVG(bottom) {
+  let d = 'M94,92 Q90,34 150,32 Q210,34 206,92';
+  for (let y = 92; y < bottom; y += 22) d += ` Q${((y / 22) % 2 ? 216 : 206)},${y + 11} ${(y / 22) % 2 ? 209 : 212},${Math.min(bottom, y + 22)}`;
+  for (let x = 210; x > 92; x -= 20) d += ` Q${x - 10},${bottom + 10} ${Math.max(90, x - 20)},${bottom}`;
+  for (let y = bottom; y > 92; y -= 22) d += ` Q${((y / 22) % 2 ? 84 : 94)},${y - 11} ${(y / 22) % 2 ? 91 : 88},${Math.max(92, y - 22)}`;
+  d += ' Z';
+  return `<path d="${d}"/><path d="${d}" fill="#000000" opacity="0.16" stroke="none"/>`;
+}
+
 const HAIR_STYLES = [
   { id: 'bob', label: 'Bob', emoji: '💇‍♀️',
     backSvg: `<path d="M96,92 Q92,36 150,33 Q208,36 204,92 L205,138 Q178,148 150,148 Q122,148 95,138 Z"/>
@@ -298,11 +339,9 @@ const HAIR_STYLES = [
           <path d="M203,84 Q207,118 204,138 Q194,146 180,138 Q187,116 184,100 Q188,86 196,80 Z"/>
           <path d="M140,46 Q160,44 180,54" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity="0.28"/>` },
   { id: 'long', label: 'Long Wave', emoji: '🌊',
-    svg: `<path d="M96,82 C96,28 204,28 204,82 Z"/>
-          <rect x="92" y="82" width="22" height="180" rx="11"/>
-          <rect x="186" y="82" width="22" height="180" rx="11"/>
-          <path d="M110,64 Q127,52 146,58" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity="0.25"/>
-          <path d="M100,110 Q103,160 98,200" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" opacity="0.18"/>` },
+    // Soft, flowing S-waves with a side part, face-framing pieces and wavy hair behind.
+    backSvg: wavyBackSVG(262),
+    svg: wavyFrontSVG(250) },
   { id: 'curly', label: 'Curly', emoji: '✨',
     // Long, loose, bouncy curls past the shoulders with a smooth top (and gentle sway).
     backSvg: curlyBackSVG(240),
